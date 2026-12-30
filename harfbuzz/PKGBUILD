@@ -13,7 +13,7 @@ depends=('ps5-payload-freetype')
 makedepends=('ps5-payload-sdk' 'ps5-payload-libcxx')
 
 prepare() {
-    export PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
+    export PS5_PAYLOAD_SDK="${PS5_PAYLOAD_SDK:-/opt/ps5-payload-sdk}"
 }
 
 build() {

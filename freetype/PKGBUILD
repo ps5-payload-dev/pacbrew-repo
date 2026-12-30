@@ -14,7 +14,7 @@ depends=("ps5-payload-bzip2" "ps5-payload-libpng" "ps5-payload-zlib")
 
 
 prepare() {
-    export PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
+    export PS5_PAYLOAD_SDK="${PS5_PAYLOAD_SDK:-/opt/ps5-payload-sdk}"
 }
 
 build() {
