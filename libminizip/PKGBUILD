@@ -1,13 +1,13 @@
 pkgname=ps5-payload-libminizip
-pkgver=1.3.2
+pkgver=1.4
 pkgrel=1
 pkgdesc='Deflate compression method library'
 arch=('any')
 url='http://www.zlib.net/'
 license=('zlib')
 options=(!strip libtool staticlibs)
-source=("https://zlib.net/zlib-$pkgver.tar.gz")
-sha256sums=('bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16')
+source=("https://github.com/madler/zlib/releases/download/v$pkgver/zlib-$pkgver.tar.gz")
+sha256sums=('02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584')
 groups=('ps5-payload-dev')
 makedepends=('ps5-payload-sdk' 'ps5-payload-zlib')
 
@@ -16,7 +16,6 @@ prepare() {
 	export PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
     fi
     cd zlib-$pkgver/contrib/minizip
-    sed -i 's|ioapi.h|ioapi.h ints.h|g' Makefile.am
     autoreconf --force --verbose --install
 }
 
