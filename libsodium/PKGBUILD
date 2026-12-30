@@ -1,13 +1,13 @@
 pkgname=ps5-payload-libsodium
-pkgver=1.0.19
+pkgver=1.0.23
 pkgrel=1
 pkgdesc='A modern formatting library.'
 arch=('any')
 url='https://libsodium.org'
 license=('custom:ISC')
 options=(!strip libtool staticlibs)
-source=("https://download.libsodium.org/libsodium/releases/libsodium-$pkgver.tar.gz")
-sha256sums=('018d79fe0a045cca07331d37bd0cb57b2e838c51bc48fd837a1472e50068bbea')
+source=("https://github.com/jedisct1/libsodium/releases/download/$pkgver-RELEASE/libsodium-$pkgver.tar.gz")
+sha256sums=('7a43b97568d3a6b6dbfe1ccef8f13a7a0a04d8ec06499c0353014d5bfe47adf4')
 makedepends=('ps5-payload-sdk')
 groups=('ps5-payload-dev')
 
@@ -19,7 +19,7 @@ prepare() {
 
 build() {
     source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
-    cd libsodium-stable
+    cd libsodium-$pkgver
 
     ./configure --prefix="${PREFIX}" --host=x86_64-pc-freebsd \
 		--enable-static --disable-shared
@@ -29,7 +29,7 @@ build() {
 
 package() {
     source "${PS5_PAYLOAD_SDK}/toolchain/prospero.sh"
-    cd libsodium-stable
+    cd libsodium-$pkgver
 
     export DESTDIR="${pkgdir}/${DESTDIR}"
     make install
