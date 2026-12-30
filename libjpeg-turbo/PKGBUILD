@@ -12,7 +12,7 @@ makedepends=('ps5-payload-sdk' 'ps5-payload-openlibm')
 groups=('ps5-payload-dev')
 
 prepare() {
-    export PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
+    export PS5_PAYLOAD_SDK="${PS5_PAYLOAD_SDK:-/opt/ps5-payload-sdk}"
 }
 
 build() {
